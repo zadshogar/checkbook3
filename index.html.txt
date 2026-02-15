@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0a0e27">
+    <link rel="manifest" href="#" id="manifest-placeholder">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><defs><linearGradient id='bg' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' style='stop-color:%230a0e27'/><stop offset='100%' style='stop-color:%231a1f3a'/></linearGradient><linearGradient id='gold' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' style='stop-color:%23d4af37'/><stop offset='100%' style='stop-color:%23b8941f'/></linearGradient></defs><rect width='192' height='192' rx='42' fill='url(%23bg)'/><path d='M48 72h96v8H48z' fill='url(%23gold)'/><path d='M48 96h72v8H48z' fill='%23c4c9db' opacity='0.6'/><path d='M48 112h56v8H48z' fill='%23c4c9db' opacity='0.6'/><circle cx='144' cy='144' r='28' fill='url(%23gold)'/><text x='144' y='156' text-anchor='middle' font-size='32' font-weight='bold' fill='%230a0e27'>$</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230a0e27'/><circle cx='24' cy='24' r='6' fill='%23d4af37'/><text x='24' y='27' text-anchor='middle' font-size='8' font-weight='bold' fill='%230a0e27'>$</text></svg>">
+    <title>Checkbook Register</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --midnight: #0a0e27;
+            --slate: #1a1f3a;
+            --navy: #2a3555;
+            --pewter: #8b92ab;
+            --silver: #c4c9db;
+            --cream: #f5f6fa;
+            --gold: #d4af37;
+            --emerald: #10b981;
+            --ruby: #ef4444;
+            --sapphire: #3b82f6;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, var(--midnight) 0%, var(--slate) 100%);
+            color: var(--cream);
+            min-height: 100vh;
+            padding-bottom: 80px;
+            -webkit-font-smoothing: antialiased;
+            touch-action: pan-y;
+        }
+
+        .header {
+            background: rgba(26, 31, 58, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(196, 201, 219, 0.1);
+            padding: 20px 20px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            animation: slideDown 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--cream) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .total-balance {
+            font-size: 14px;
+            color: var(--pewter);
+            font-weight: 400;
+        }
+
+        .total-amount {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--cream);
+            letter-spacing: -0.5px;
+        }
+
+        .accounts-section {
+            padding: 20px;
+            animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s backwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--silver);
+            letter-spacing: 0.3px;
+        }
+
+        .account-card {
+            background: linear-gradient(135deg, rgba(42, 53, 85, 0.6) 0%, rgba(26, 31, 58, 0.4) 100%);
+            border: 1px solid rgba(196, 201, 219, 0.15);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .account-card::before {
+            content
